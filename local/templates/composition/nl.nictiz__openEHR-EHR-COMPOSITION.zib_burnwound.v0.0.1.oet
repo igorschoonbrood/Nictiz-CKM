@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>e4516682-1b1a-4f6d-80aa-d2a3a6026d9c</id>
+    <name>nl.nictiz::openEHR-EHR-COMPOSITION.zib_burnwound.v0.0.1</name>
+    <description>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details>
+            <purpose>To record a burn wound as defined by the Dutch zib nl.zorg.Brandwond / Burnwound v4.1 (release 2024), so that the best wound treatment can be started or continued and healing can be monitored.</purpose>
+            <use>Use to record one burn wound per composition, separated by kind of information: the burn as a condition (burn type, date of onset, anatomical location, comment), the physical examination of the burn at a point in time (depth, wound images), the estimated extent as % of total body surface area, and the most recent dressing change. zib cardinalities are treated as conceptual, not as logical constraints.</use>
+            <misuse>Not to be used for freeze wounds (excluded by the zib), other wound types (pressure ulcers, surgical wounds) or for calculating total body surface area of the patient.</misuse>
+        </details>
+        <other_details>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::en</value>
+            </item>
+            <item>
+                <key>zib</key>
+                <value>nl.zorg.Burnwound-v4.1(2024EN), DCM::Id 2.16.840.1.113883.2.4.3.11.60.40.3.19.4, https://zibs.nl/wiki/Burnwound-v4.1(2024EN)</value>
+            </item>
+            <item>
+                <key>mapping_notes</key>
+                <value>NL-CM:19.4.9 BurnType -> EVALUATION.problem_diagnosis.v1 Problem/Diagnosis name; NL-CM:19.4.3 DateOfOnset -> Date/time of onset; NL-CM:19.4.12 AnatomicalLocation -> CLUSTER.anatomical_location.v1; NL-CM:19.4.5 Comment -> Comment; NL-CM:19.4.2 Depth -> OBSERVATION.exam.v1 / CLUSTER.exam_burn.v0 Clinical interpretation; NL-CM:19.4.11 WoundImage -> OBSERVATION.exam.v1 / CLUSTER.media_file.v1; NL-CM:19.4.7 Extent -> OBSERVATION.affected_body_surface_area-burn.v0 TBSA affected (%); NL-CM:19.4.8 DateOfLastDressingChange -> ACTION.procedure.v1 time (Procedure completed).</value>
+            </item>
+            <item>
+                <key>MD5-CAM-1.0.1</key>
+                <value>f55e4276e58a24f4f99f12f38a30fee1</value>
+            </item>
+            <item>
+                <key>PARENT:MD5-CAM-1.0.1</key>
+                <value>3B0765A6B395C9D01595FDF2D440E6CB</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::en</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>44c9d2ed-8a98-4687-a117-e60199de4cd2</value>
+            </item>
+        </other_details>
+    </description>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0002]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.9 BurnType (BurnTypeCodelist 2.16.840.1.113883.2.4.3.11.60.40.2.19.4.3, extensible)</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0077]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.3 DateOfOnset</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0039]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.12 AnatomicalLocation (zib AnatomicalLocation v1.0.4)</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-EVALUATION.problem_diagnosis.v1]/data[at0001]/items[at0069]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.5 Comment</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-OBSERVATION.exam.v1]/data[at0001]/events[at0002]/data[at0003]/items[openEHR-EHR-CLUSTER.exam_burn.v0]/items[at0006]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.2 Depth (DepthCodelist 2.16.840.1.113883.2.4.3.11.60.40.2.19.4.1, required binding)</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-OBSERVATION.exam.v1]/data[at0001]/events[at0002]/data[at0003]/items[openEHR-EHR-CLUSTER.media_file.v1]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.11 WoundImage</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-OBSERVATION.affected_body_surface_area-burn.v0]/data[at0001]/events[at0002]/data[at0003]/items[at0014]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.7 Extent (% TBSA)</value>
+            </item>
+        </items>
+    </annotations>
+    <annotations path="[openEHR-EHR-COMPOSITION.encounter.v1]/content[openEHR-EHR-ACTION.procedure.v1]">
+        <items>
+            <item>
+                <key>zib_concept</key>
+                <value>NL-CM:19.4.8 DateOfLastDressingChange (ACTION.time of the latest completed instance)</value>
+            </item>
+        </items>
+    </annotations>
+    <definition archetype_id="openEHR-EHR-COMPOSITION.encounter.v1" concept_name="Encounter" name="Burn wound" xsi:type="tem:COMPOSITION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Content archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" concept_name="Problem/Diagnosis" max="1" name="Burn wound" path="/content" xsi:type="tem:EVALUATION">
+            <Rule name="Burn type" path="/data[at0001]/items[at0002]">
+                <constraint xsi:type="tem:textConstraint">
+                    <includedValues>SNOMED-CT::125666000::Burn</includedValues>
+                    <includedValues>SNOMED-CT::105594005::Thermal burn</includedValues>
+                    <includedValues>SNOMED-CT::26696002::Chemical burn</includedValues>
+                    <includedValues>SNOMED-CT::21720007::Electrical burn</includedValues>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/data[at0001]/items[at0079]"/>
+            <Rule max="0" path="/data[at0001]/items[at0009]"/>
+            <Rule max="0" path="/data[at0001]/items[at0012]"/>
+            <Rule max="0" path="/data[at0001]/items[at0078]"/>
+            <Rule name="Date of onset" path="/data[at0001]/items[at0077]"/>
+            <Rule max="0" path="/data[at0001]/items[at0003]"/>
+            <Rule max="0" path="/data[at0001]/items[at0005]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/data[at0001]/items[at0080]"/>
+            <Rule max="0" path="/data[at0001]/items[at0072]"/>
+            <Rule max="0" path="/data[at0001]/items[at0030]"/>
+            <Rule max="0" path="/data[at0001]/items[at0073]">
+                <constraint xsi:type="tem:multipleConstraint">
+                    <includedTypes>Coded_text</includedTypes>
+                    <includedTypes>Text</includedTypes>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/protocol[at0032]/items[at0070]"/>
+            <Items archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" path="/data[at0001]/items[at0039]" xsi:type="tem:CLUSTER">
+                <Rule name="Location" path="/items[at0001]"/>
+                <Rule max="0" path="/items[at0065]"/>
+                <Rule max="0" path="/items[at0064]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0055]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Coded_text</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0023]"/>
+            </Items>
+        </Content>
+        <Content archetype_id="openEHR-EHR-OBSERVATION.exam.v1" concept_name="Physical examination findings" max="1" name="Burn examination" path="/content" xsi:type="tem:OBSERVATION">
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0004]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0011]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/state[at0009]/items[at0008]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/state[at0009]/items[at0013]"/>
+            <Items archetype_id="openEHR-EHR-CLUSTER.exam_burn.v0" concept_name="Examination of a burn" max="1" name="Examination of the burn" path="/data[at0001]/events[at0002]/data[at0003]/items[at0005]" xsi:type="tem:CLUSTER">
+                <Rule max="0" path="/items[at0002]"/>
+                <Rule max="0" path="/items[at0012]"/>
+                <Rule max="0" path="/items[at0003]"/>
+                <Rule max="0" path="/items[at0001]"/>
+                <Rule max="1" name="Depth" path="/items[at0006]">
+                    <constraint xsi:type="tem:textConstraint">
+                        <includedValues>SNOMED-CT::77140003::First degree burn injury</includedValues>
+                        <includedValues>SNOMED-CT::262587005::Superficial partial thickness burn</includedValues>
+                        <includedValues>SNOMED-CT::262588000::Deep partial thickness burn</includedValues>
+                        <includedValues>SNOMED-CT::80247002::Third degree burn injury</includedValues>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0007]"/>
+            </Items>
+            <Items archetype_id="openEHR-EHR-CLUSTER.media_file.v1" concept_name="Media file" name="Wound image" path="/data[at0001]/events[at0002]/data[at0003]/items[at0005]" xsi:type="tem:CLUSTER">
+                <Rule min="1" name="Image" path="/items[at0001]"/>
+                <Rule max="0" path="/items[at0002]"/>
+                <Rule max="0" path="/items[at0010]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Identifier</includedTypes>
+                        <includedTypes>Text</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0005]"/>
+                <Rule max="0" path="/items[at0004]">
+                    <constraint xsi:type="tem:multipleConstraint">
+                        <includedTypes>Date_Time</includedTypes>
+                        <includedTypes>Interval</includedTypes>
+                    </constraint>
+                </Rule>
+                <Rule max="0" path="/items[at0007]"/>
+            </Items>
+        </Content>
+        <Content archetype_id="openEHR-EHR-OBSERVATION.affected_body_surface_area-burn.v0" concept_name="Burn-affected body surface area" max="1" name="Burn extent" path="/content" xsi:type="tem:OBSERVATION">
+            <Rule default="local::at0.1::Burn" path="/data[at0001]/events[at0002]/data[at0003]/items[at0004.1]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0005]"/>
+            <Rule name="Extent (% TBSA)" path="/data[at0001]/events[at0002]/data[at0003]/items[at0014]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0006]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0015]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0020]"/>
+            <Rule max="0" path="/data[at0001]/events[at0002]/data[at0003]/items[at0.2]"/>
+        </Content>
+        <Content archetype_id="openEHR-EHR-ACTION.procedure.v1" concept_name="Procedure" max="1" name="Dressing change" path="/content" xsi:type="tem:ACTION">
+            <Rule default="Wound dressing change" path="/description[at0001]/items[at0002]"/>
+            <Rule max="0" path="/description[at0001]/items[at0049]"/>
+            <Rule max="0" path="/description[at0001]/items[at0070]"/>
+            <Rule max="0" path="/description[at0001]/items[at0072]"/>
+            <Rule max="0" path="/description[at0001]/items[at0065]"/>
+            <Rule max="0" path="/description[at0001]/items[at0058]"/>
+            <Rule max="0" path="/description[at0001]/items[at0063]"/>
+            <Rule max="0" path="/description[at0001]/items[at0071]"/>
+            <Rule max="0" path="/description[at0001]/items[at0048]"/>
+            <Rule max="0" path="/description[at0001]/items[at0069]"/>
+            <Rule max="0" path="/description[at0001]/items[at0006]"/>
+            <Rule max="0" path="/description[at0001]/items[at0066]"/>
+            <Rule max="0" path="/description[at0001]/items[at0073]"/>
+            <Rule max="0" path="/description[at0001]/items[at0060]"/>
+            <Rule max="0" path="/description[at0001]/items[at0061]">
+                <constraint xsi:type="tem:durationConstraint">
+                    <minMagnitude>PT0S</minMagnitude>
+                    <includesMaximum>false</includesMaximum>
+                    <includesMinimum>true</includesMinimum>
+                </constraint>
+            </Rule>
+            <Rule max="0" path="/description[at0001]/items[at0074]"/>
+            <Rule max="0" path="/description[at0001]/items[at0067]"/>
+        </Content>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-COMPOSITION.encounter.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-EVALUATION.problem_diagnosis.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">3784CDA20920BF84035159DDC43A4D62</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.anatomical_location.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">61B86EA63636A66BAA3EA9EAC6B0BE58</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-OBSERVATION.exam.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">61D18256DA550BBFD431F41EF7307BE0</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.exam_burn.v0" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">99575EF249EB2BE525EA2E40B53E3A2A</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-CLUSTER.media_file.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">619A905601290A99C5F1601986DCEF64</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-OBSERVATION.affected_body_surface_area-burn.v0" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">8F4DBE7C7F8924D18DC5EC1629F0FB68</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-ACTION.procedure.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">91AEB451145319A9810AA9703E608596</digest>
+    </integrity_checks>
+</template>
