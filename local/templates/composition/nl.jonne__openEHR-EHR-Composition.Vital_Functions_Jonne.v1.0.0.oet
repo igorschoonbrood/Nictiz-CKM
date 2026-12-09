@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>e796feeb-9126-4471-9e68-54188c900cba</id>
+    <name>nl.jonne::openEHR-EHR-Composition.Vital_Functions_Jonne.v1.0.0</name>
+    <description>
+        <original_author>
+            <item>
+                <key>date</key>
+                <value>2026-12-09</value>
+            </item>
+        </original_author>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details/>
+        <other_details>
+            <item>
+                <key>licence</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_organisation</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_publisher</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>sem_ver</key>
+                <value>0.1.0</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>5ad3c3e4-62ca-4269-8ad6-c45009b3c9b2</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::en</value>
+            </item>
+        </other_details>
+    </description>
+    <definition archetype_id="openEHR-EHR-COMPOSITION.encounter.v1" concept_name="Encounter" name="Vital_Functions_Jonne" xsi:type="tem:COMPOSITION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Content archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2" max="1" path="/content" xsi:type="tem:OBSERVATION">
+            <Rule name="blood pressure" path="/data[at0001]/events[at1042]/data[at0003]"/>
+            <Rule name="state structure" path="/data[at0001]/events[at1042]/state[at0007]"/>
+        </Content>
+        <Content archetype_id="openEHR-EHR-OBSERVATION.pulse.v2" max="1" path="/content" xsi:type="tem:OBSERVATION">
+            <Rule name="structure" path="/data[at0002]/events[at1036]/data[at0001]"/>
+            <Rule name="List" path="/data[at0002]/events[at1036]/state[at0012]"/>
+        </Content>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-COMPOSITION.encounter.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">3B0765A6B395C9D01595FDF2D440E6CB</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-OBSERVATION.blood_pressure.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">537933EFC88246EA43F6C7F16751362E</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-OBSERVATION.pulse.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">2A940E09AE1750C1009EE5F77FFC95B3</digest>
+    </integrity_checks>
+</template>
