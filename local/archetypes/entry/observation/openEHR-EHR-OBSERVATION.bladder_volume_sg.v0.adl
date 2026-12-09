@@ -19,7 +19,7 @@ description
 		>
 	>
 	lifecycle_state = <"in_development">
-	other_contributors = <>
+	other_contributors = <"Yasmin Bots, Nictiz, Netherlands", "Sebastian Garde, Ocean Health Systems, Germany", "Michiel Klitsie, Nedap, Netherlands", "Jonne Muilenburg, Netherlands", "Mirjam van der Ende, RSO ZL, Netherlands", "Wouter Zanen, Nictiz, Netherlands", "Jelte Zeilstra, Nedap, Netherlands">
 	other_details = <
 		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
 		["custodian_organisation"] = <"Nictiz">
@@ -27,7 +27,7 @@ description
 		["original_publisher"] = <"Nictiz">
 		["custodian_namespace"] = <"nl.nictiz">
 		["MD5-CAM-1.0.1"] = <"A6965986CD07AC95ED7116B9B0496608">
-		["build_uid"] = <"e32e910d-29cc-4308-bec9-5c8097d3123f">
+		["build_uid"] = <"5a0cdffc-759c-4c43-ac2a-13dab3a44892">
 		["revision"] = <"0.0.1-alpha">
 	>
 
