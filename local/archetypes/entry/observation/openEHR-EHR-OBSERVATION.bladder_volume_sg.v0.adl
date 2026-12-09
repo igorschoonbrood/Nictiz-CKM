@@ -1,0 +1,99 @@
+﻿archetype (adl_version=1.4; uid=13b57196-587e-40f8-a1e2-acc79d0bdbeb)
+	openEHR-EHR-OBSERVATION.bladder_volume_sg.v0
+
+concept
+	[at0000]	-- bladder_volume SG
+language
+	original_language = <[ISO_639-1::en]>
+description
+	original_author = <
+		["date"] = <"2026-12-09">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"">
+			use = <"">
+			misuse = <"">
+			copyright = <"© Nictiz">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"Nictiz">
+		["original_namespace"] = <"nl.nictiz">
+		["original_publisher"] = <"Nictiz">
+		["custodian_namespace"] = <"nl.nictiz">
+		["MD5-CAM-1.0.1"] = <"A6965986CD07AC95ED7116B9B0496608">
+		["build_uid"] = <"e32e910d-29cc-4308-bec9-5c8097d3123f">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {    -- bladder_volume
+		data matches {
+			HISTORY[at0001] matches {    -- History
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {    -- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {    -- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0004] occurrences matches {0..1} matches {    -- volume
+										value matches {
+											C_DV_QUANTITY <
+												property = <[openehr::126]>
+												list = <
+													["1"] = <
+														units = <"[drp]/min">
+													>
+												>
+											>
+										}
+									}
+									ELEMENT[at0005] occurrences matches {0..1} matches {    -- comment
+										value matches {
+											DV_TEXT matches {*}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"bladder_volume SG">
+					description = <"bladder_volume">
+				>
+				["at0001"] = <
+					text = <"History">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"volume">
+					description = <"">
+				>
+				["at0005"] = <
+					text = <"comment">
+					description = <"">
+				>
+			>
+		>
+	>
