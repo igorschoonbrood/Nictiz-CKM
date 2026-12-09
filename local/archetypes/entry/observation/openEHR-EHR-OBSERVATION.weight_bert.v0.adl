@@ -1,0 +1,83 @@
+﻿archetype (adl_version=1.4; uid=20082e53-4a06-4e3f-ac24-28136dc00d51)
+	openEHR-EHR-OBSERVATION.weight_bert.v0
+
+concept
+	[at0000]	-- weight_Bert
+language
+	original_language = <[ISO_639-1::en]>
+description
+	original_author = <
+		["date"] = <"2026-12-09">
+	>
+	details = <
+		["en"] = <
+			language = <[ISO_639-1::en]>
+			purpose = <"">
+			use = <"">
+			misuse = <"">
+			copyright = <"© Nictiz">
+		>
+	>
+	lifecycle_state = <"in_development">
+	other_contributors = <>
+	other_details = <
+		["licence"] = <"This work is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0/.">
+		["custodian_organisation"] = <"Nictiz">
+		["original_namespace"] = <"nl.nictiz">
+		["original_publisher"] = <"Nictiz">
+		["custodian_namespace"] = <"nl.nictiz">
+		["MD5-CAM-1.0.1"] = <"5E9F5B3CFBA60AC3156D5334B04A6779">
+		["build_uid"] = <"61058e6a-6a36-459a-8796-d9f05fbb0cab">
+		["revision"] = <"0.0.1-alpha">
+	>
+
+definition
+	OBSERVATION[at0000] matches {    -- weight_Bert
+		data matches {
+			HISTORY[at0001] matches {    -- History
+				events cardinality matches {1..*; unordered} matches {
+					EVENT[at0002] occurrences matches {0..*} matches {    -- Any event
+						data matches {
+							ITEM_TREE[at0003] matches {    -- Tree
+								items cardinality matches {0..*; unordered} matches {
+									ELEMENT[at0004] occurrences matches {0..1} matches {    -- Weight
+										value matches {
+											DV_QUANTITY matches {*}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+ontology
+	term_definitions = <
+		["en"] = <
+			items = <
+				["at0000"] = <
+					text = <"weight_Bert">
+					description = <"weight_Bert">
+				>
+				["at0001"] = <
+					text = <"History">
+					description = <"@ internal @">
+				>
+				["at0002"] = <
+					text = <"Any event">
+					description = <"@ internal @">
+				>
+				["at0003"] = <
+					text = <"Tree">
+					description = <"@ internal @">
+				>
+				["at0004"] = <
+					text = <"Weight">
+					description = <"">
+				>
+			>
+		>
+	>
