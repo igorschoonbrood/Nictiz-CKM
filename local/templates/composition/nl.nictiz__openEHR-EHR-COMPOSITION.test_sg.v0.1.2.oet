@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template xmlns="openEHR/v1/Template">
+    <id>12aaff35-c624-49f6-ab71-17a31424d1ac</id>
+    <name>nl.nictiz::openEHR-EHR-COMPOSITION.test_sg.v0.1.2</name>
+    <description>
+        <original_author>
+            <item>
+                <key>date</key>
+                <value>2026-12-09</value>
+            </item>
+        </original_author>
+        <lifecycle_state>in_development</lifecycle_state>
+        <details/>
+        <other_details>
+            <item>
+                <key>licence</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_organisation</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>original_publisher</key>
+                <value/>
+            </item>
+            <item>
+                <key>custodian_namespace</key>
+                <value/>
+            </item>
+            <item>
+                <key>sem_ver</key>
+                <value>0.1.0</value>
+            </item>
+            <item>
+                <key>build_uid</key>
+                <value>9abc4592-06fe-447c-9e87-44641144210b</value>
+            </item>
+            <item>
+                <key>original_language</key>
+                <value>ISO_639-1::en</value>
+            </item>
+        </other_details>
+    </description>
+    <definition archetype_id="openEHR-EHR-COMPOSITION.advance_care.v0" concept_name="Advance care" name="nl.nictiz::openEHR-EHR-COMPOSITION.test_sg.v0.1.2" xsi:type="tem:COMPOSITION" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <Content archetype_id="openEHR-EHR-EVALUATION.absence.v2" max="1" path="/content" xsi:type="tem:EVALUATION">
+            <Rule name="Absence statement sg" path="/data[at0001]/items[at0002]"/>
+            <Rule max="0" path="/data[at0001]/items[at0005]"/>
+        </Content>
+        <Content archetype_id="openEHR-EHR-SECTION.adhoc.v1" max="1" path="/content" xsi:type="tem:SECTION"/>
+        <Content archetype_id="openEHR-EHR-EVALUATION.advance_care_directive.v2" max="1" path="/content" xsi:type="tem:EVALUATION"/>
+        <Content archetype_id="openEHR-EHR-EVALUATION.advance_care_directive.v2" concept_name="Advance care directive" max="1" name="Advance care directive (2)" path="/content" xsi:type="tem:EVALUATION"/>
+    </definition>
+    <integrity_checks archetype_id="openEHR-EHR-COMPOSITION.advance_care.v0" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">8DF84A7856DED7EAB026E030722C508B</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-EVALUATION.absence.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">2DC80F474683F0694427F87B2BA48457</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-SECTION.adhoc.v1" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">9FC6BA2D63BE451F034CE25153F4E298</digest>
+    </integrity_checks>
+    <integrity_checks archetype_id="openEHR-EHR-EVALUATION.advance_care_directive.v2" xsi:type="tem:ArchetypeIntegrity" xmlns:tem="openEHR/v1/Template" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <digest id="MD5-CAM-1.0.1">59768065AB730E2797D08FD84C2789BA</digest>
+    </integrity_checks>
+</template>
